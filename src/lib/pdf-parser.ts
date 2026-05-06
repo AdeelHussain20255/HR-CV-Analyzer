@@ -2,7 +2,7 @@ export async function extractTextFromPDF(arrayBuffer: ArrayBuffer): Promise<stri
   try {
     const pdfModule = await import('pdf-parse');
     // Handle both default and namespace exports
-    const pdf = pdfModule.default || (pdfModule as any);
+    const pdf = (pdfModule as any).default || (pdfModule as any);
     const buffer = Buffer.from(arrayBuffer);
     const data = await pdf(buffer);
     return data.text;
